@@ -1,0 +1,18 @@
+# ── Web server ────────────────────────────────────────────────
+fastapi
+uvicorn[standard]
+python-multipart
+
+# ── Image processing ──────────────────────────────────────────
+pillow
+numpy
+scipy
+
+# ── Audio processing ──────────────────────────────────────────
+librosa
+
+# ── Optional: deep learning models (heavy, auto-fallback if missing) ─────────
+# torch
+# torchvision
+# transformers
+# scikit-learn

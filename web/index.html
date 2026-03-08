@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="description" content="TruthLens – Detect AI-generated images and audio with forensic precision." />
+  <title>TruthLens – AI Media Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ LOGIN VIEW -->
+
+<!-- ═══════════════════════════════════════════════════════════ HOME VIEW -->
+
+<section id="view-home" class="view active" aria-label="Home">
+  <div class="home-full">
+
+    <!-- Hero image panel -->
+    <div class="hero-panel" aria-hidden="true">
+      <img src="/static/hero.png" alt="TruthLens AI Detection" class="hero-img" />
+      <div class="hero-overlay"></div>
+      <!-- Floating warning badges -->
+      <div class="warn-badge warn-badge--tl">⚠</div>
+      <div class="warn-badge warn-badge--tr">⚠</div>
+      <div class="warn-badge warn-badge--bl">⚠</div>
+    </div>
+
+    <!-- Content below hero -->
+    <div class="home-content">
+      <header class="home-header">
+        <div class="brand">
+          <span class="brand-truth">TRUTH</span><span class="brand-lens">LENS</span>
+        </div>
+        <p class="brand-tagline">DEEPFAKE · DETECTION · SYSTEM</p>
+      </header>
+
+
+      <p class="home-description">Analyze images &amp; audio with forensic AI models to detect synthetic media with precision.</p>
+
+      <!-- Threat level indicator -->
+      <div class="threat-bar">
+        <span class="threat-bar__dot"></span>
+        <span class="threat-bar__text">SYSTEM ACTIVE — READY TO SCAN</span>
+      </div>
+
+      <!-- Action Cards -->
+      <div class="action-cards">
+        <button class="action-card action-card--image" id="btn-go-image" onclick="showView('image')" aria-label="Scan an image">
+          <div class="action-card__badge">IMAGE</div>
+          <div class="action-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <span class="action-card__title">Image Scan</span>
+          <span class="action-card__sub">CLIP · ViT · Frequency</span>
+        </button>
+
+        <button class="action-card action-card--audio" id="btn-go-audio" onclick="showView('audio')" aria-label="Scan an audio file">
+          <div class="action-card__badge action-card__badge--audio">AUDIO</div>
+          <div class="action-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </div>
+          <span class="action-card__title">Audio Scan</span>
+          <span class="action-card__sub">MFCC · Spectrogram · Wav2Vec</span>
+        </button>
+      </div>
+
+      <footer class="home-footer">
+        <span>v1.0 &nbsp;·&nbsp; Powered by Transformer Models</span>
+      </footer>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ IMAGE VIEW -->
+<section id="view-image" class="view" aria-label="Image analysis">
+  <div class="app-shell">
+
+    <nav class="top-nav">
+      <button class="btn-back" id="img-back-btn" onclick="showView('home')" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="top-nav__title">Image Scan</span>
+      <div class="top-nav__spacer"></div>
+    </nav>
+
+    <!-- Upload zone -->
+    <div class="upload-zone" id="image-drop-zone" role="button" tabindex="0" aria-label="Upload image">
+      <input type="file" id="image-file-input" accept="image/jpeg,image/png,image/webp,image/bmp" hidden />
+      <div class="upload-zone__placeholder" id="image-placeholder">
+        <div class="upload-zone__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <p class="upload-zone__title">Drop image here</p>
+        <p class="upload-zone__sub">or tap to browse · JPG, PNG, WEBP</p>
+      </div>
+      <img id="image-preview" class="upload-preview" alt="Preview" />
+    </div>
+
+    <!-- File info strip -->
+    <div class="file-info" id="image-file-info" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="file-info__icon"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span id="image-fname" class="file-info__name">filename.jpg</span>
+      <span id="image-fsize" class="file-info__size">0 KB</span>
+    </div>
+
+    <!-- Model selector -->
+    <div class="section-label">Detection Model</div>
+    <div class="model-pills" role="group" aria-label="Select detection model">
+      <button class="model-pill active" data-group="img-model" data-value="clip_svm" id="img-m-clip">CLIP + SVM</button>
+      <button class="model-pill" data-group="img-model" data-value="vit" id="img-m-vit">ViT Forensic</button>
+      <button class="model-pill" data-group="img-model" data-value="frequency" id="img-m-freq">Frequency</button>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="image-progress" hidden>
+      <p class="progress-label" id="image-progress-label">Loading model…</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="image-progress-fill"></div>
+      </div>
+    </div>
+
+    <button class="btn-analyze" id="image-analyze-btn" onclick="analyzeImage()" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Analyze Image
+    </button>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ AUDIO VIEW -->
+<section id="view-audio" class="view" aria-label="Audio analysis">
+  <div class="app-shell">
+
+    <nav class="top-nav">
+      <button class="btn-back" id="audio-back-btn" onclick="showView('home')" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="top-nav__title">Audio Scan</span>
+      <div class="top-nav__spacer"></div>
+    </nav>
+
+    <!-- Upload zone -->
+    <div class="upload-zone upload-zone--audio" id="audio-drop-zone" role="button" tabindex="0" aria-label="Upload audio">
+      <input type="file" id="audio-file-input" accept="audio/wav,audio/mpeg,audio/flac,audio/ogg,audio/mp4,audio/x-m4a" hidden />
+      <div class="upload-zone__placeholder" id="audio-placeholder">
+        <div class="upload-zone__icon upload-zone__icon--audio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </div>
+        <p class="upload-zone__title">Drop audio here</p>
+        <p class="upload-zone__sub">or tap to browse · WAV, MP3, FLAC</p>
+      </div>
+
+      <!-- Waveform canvas (shown after upload) -->
+      <div class="waveform-wrap" id="waveform-wrap" hidden>
+        <canvas id="waveform-canvas" aria-hidden="true"></canvas>
+        <p class="waveform-filename" id="waveform-filename"></p>
+      </div>
+    </div>
+
+    <!-- File info strip -->
+    <div class="file-info" id="audio-file-info" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="file-info__icon"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      <span id="audio-fname" class="file-info__name">filename.wav</span>
+      <span id="audio-fsize" class="file-info__size">0 KB</span>
+    </div>
+
+    <!-- Model selector -->
+    <div class="section-label">Detection Model</div>
+    <div class="model-pills" role="group" aria-label="Select detection model">
+      <button class="model-pill active" data-group="aud-model" data-value="mfcc_rf" id="aud-m-mfcc">MFCC + RF</button>
+      <button class="model-pill" data-group="aud-model" data-value="spectrogram" id="aud-m-spec">Spectrogram</button>
+      <button class="model-pill" data-group="aud-model" data-value="wav2vec" id="aud-m-wav2vec">Wav2Vec</button>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="audio-progress" hidden>
+      <p class="progress-label" id="audio-progress-label">Loading audio…</p>
+      <div class="progress-track">
+        <div class="progress-fill progress-fill--audio" id="audio-progress-fill"></div>
+      </div>
+    </div>
+
+    <button class="btn-analyze btn-analyze--audio" id="audio-analyze-btn" onclick="analyzeAudio()" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Analyze Audio
+    </button>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ RESULT VIEW -->
+<section id="view-result" class="view" aria-label="Detection result">
+  <div class="app-shell">
+
+    <nav class="top-nav">
+      <button class="btn-back" id="result-back-btn" onclick="goBackFromResult()" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="top-nav__title">Analysis Result</span>
+      <div class="top-nav__spacer"></div>
+    </nav>
+
+    <!-- Verdict card -->
+    <div class="verdict-card" id="verdict-card">
+      <div class="verdict-icon" id="verdict-icon" aria-hidden="true">🔍</div>
+      <p class="verdict-label" id="verdict-label">ANALYZING…</p>
+      <p class="verdict-sublabel" id="verdict-sublabel">Please wait</p>
+    </div>
+
+    <!-- Confidence ring -->
+    <div class="confidence-section">
+      <div class="confidence-ring-wrap">
+        <svg class="confidence-ring" viewBox="0 0 120 120" aria-label="Confidence percentage">
+          <circle class="confidence-ring__track" cx="60" cy="60" r="50" />
+          <circle class="confidence-ring__fill" id="confidence-ring-fill" cx="60" cy="60" r="50" />
+        </svg>
+        <div class="confidence-ring__center">
+          <span class="confidence-pct" id="confidence-pct">0%</span>
+          <span class="confidence-pct-label">confidence</span>
+        </div>
+      </div>
+      <div class="confidence-meta">
+        <p class="confidence-desc" id="confidence-desc">Calculating…</p>
+        <p class="confidence-model" id="confidence-model">—</p>
+      </div>
+    </div>
+
+    <!-- Feature breakdown -->
+    <div class="section-label">Forensic Breakdown</div>
+    <div class="features-list" id="features-list">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Actions -->
+    <div class="result-actions">
+      <button class="btn-secondary" onclick="copyResult()" id="copy-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy Result
+      </button>
+      <button class="btn-primary" onclick="scanAnother()" id="scan-another-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.1"/></svg>
+        Scan Another
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
